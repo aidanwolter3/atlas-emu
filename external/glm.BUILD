@@ -21,6 +21,10 @@ cmake(
     name = "glm",
     lib_source = ":glm_files",
     out_static_libs = ["libglm_static.a"],
+    # I do not know why this is necessary. Shouldn't the build rules copy the
+    # lib into the install dir?
+    # https://github.com/bazelbuild/rules_foreign_cc/issues/1088
+    postfix_script = "cp $BUILD_TMPDIR/glm/libglm_static.a $INSTALLDIR",
     out_lib_dir = "",
     install = False,
     cache_entries = {
