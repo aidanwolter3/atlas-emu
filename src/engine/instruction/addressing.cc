@@ -118,7 +118,7 @@ bool Addressing::MaybeReadData(Instruction::Config& config) {
   }
 
   uint8_t data;
-  bus_.Read(data_.address.value(), &data);
+  bus_.Read(*data_.address, &data);
   data_.data = data;
   return true;
 }
@@ -140,7 +140,7 @@ bool Addressing::MaybeWriteData(uint8_t data, Instruction::Config& config) {
     return false;
   }
 
-  bus_.Write(data_.address.value(), data);
+  bus_.Write(*data_.address, data);
   return true;
 }
 
@@ -151,22 +151,22 @@ std::string Addressing::ConstructOperandLog(Instruction::Config& config) {
 
   switch (config.mode) {
     case Instruction::Mode::kImmediate:
-      return "#" + Log::Hex(data_.operand.value());
+      return "#" + Log::Hex(*data_.operand);
     case Instruction::Mode::kImmediateAddress:
     case Instruction::Mode::kZeroPage:
     case Instruction::Mode::kAbsolute:
     case Instruction::Mode::kIndirect:
-      return "$" + Log::Hex(data_.operand.value());
+      return "$" + Log::Hex(*data_.operand);
     case Instruction::Mode::kZeroPageX:
     case Instruction::Mode::kAbsoluteX:
-      return "$" + Log::Hex(data_.operand.value()) + ", X";
+      return "$" + Log::Hex(*data_.operand) + ", X";
     case Instruction::Mode::kZeroPageY:
     case Instruction::Mode::kAbsoluteY:
-      return "$" + Log::Hex(data_.operand.value()) + ", Y";
+      return "$" + Log::Hex(*data_.operand) + ", Y";
     case Instruction::Mode::kIndirectX:
-      return "(" + Log::Hex(data_.operand.value()) + ", X)";
+      return "(" + Log::Hex(*data_.operand) + ", X)";
     case Instruction::Mode::kIndirectY:
-      return "(" + Log::Hex(data_.operand.value()) + "), Y";
+      return "(" + Log::Hex(*data_.operand) + "), Y";
     default:
       LOG(ERROR) << "Invalid addressing mode: "
                  << static_cast<int>(config.mode);
